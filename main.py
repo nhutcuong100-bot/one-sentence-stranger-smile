@@ -14,6 +14,10 @@ SENTENCE = (
 
 
 def main():
+    if not 1 <= len(SENTENCE) <= 280:
+        raise ValueError(
+            f"sentence must be 1-280 characters, got {len(SENTENCE)}"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
